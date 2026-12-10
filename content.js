@@ -105,7 +105,7 @@ window.CONTENT = {
       ]
     },
     {
-      "group": "Professional",
+      "group": "Others",
       "items": [
         "Technical Documentation and Reporting",
         "Project Coordination",
