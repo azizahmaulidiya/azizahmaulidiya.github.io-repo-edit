@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF8F4;--sf:#FFFFFF;--ink:#17202D;--mute:#5F6876;--line:#E4DED3;--acc:#8A6A35;
+--hd:"Cormorant Garamond",Georgia,serif;--bd:Inter,"Helvetica Neue",Arial,sans-serif;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0F141C;--sf:#171E29;--ink:#ECE8E0;--mute:#A0A8B5;--line:#2A3341;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.75 var(--bd);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--line)}a:hover{text-decoration-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+#doc{container-type:inline-size}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:64px}
+.brand{font:600 21px/1.2 var(--hd);text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:24px;overflow-x:auto;font-size:13.5px;scrollbar-width:none}
+nav a{text-decoration:none;color:var(--mute);padding:20px 0;border-bottom:2px solid transparent;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);border-color:var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:72px;align-items:center;padding-top:88px;padding-bottom:96px}
+.hero.nophoto{grid-template-columns:1fr}
+.role{color:var(--acc);font-weight:500;margin:0 0 18px;font-size:15px}
+h1{font:500 clamp(42px,7cqw,74px)/1.04 var(--hd);letter-spacing:-.01em;margin:0 0 24px}
+.lead{font-size:18px;color:var(--mute);max-width:34em;margin:0 0 34px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 24px;border:1px solid var(--ink);border-radius:3px;font:500 14px/1.4 var(--bd);text-decoration:none;background:transparent;color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--bg)}.btn:hover{border-color:var(--acc)}
+.wave{display:block;width:100%;max-width:420px;height:36px;margin-top:44px;color:var(--acc)}
+.wave path{fill:none;stroke:currentColor;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.portrait{position:relative}
+.portrait::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--acc)}
+.portrait img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+section{padding:72px 0;border-top:1px solid var(--line)}
+section .wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:20px 48px}
+h2{font:500 31px/1.2 var(--hd);margin:0}
+h3{font:600 23px/1.3 var(--hd);margin:0}
+p{margin:0 0 14px;max-width:42em;white-space:pre-line}
+.item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:6px 28px;padding:0 0 36px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.item:last-child{border:0;padding:0;margin:0}
+.when{color:var(--mute);font-size:13.5px;padding-top:3px}
+.org{color:var(--acc);margin:2px 0 12px}
+ul{margin:0;padding-left:18px}li{margin-bottom:6px;max-width:42em}li::marker{color:var(--acc)}
+.feature{background:var(--sf);border:1px solid var(--line);border-top:2px solid var(--acc);padding:30px 34px;margin-bottom:20px}
+.feature:last-child{margin:0}.feature h3{font-size:27px;margin-bottom:12px}.feature p:last-child{margin:0}
+.pill{display:block;color:var(--acc);font-size:13px;font-weight:500;margin-bottom:8px}
+.skillgrp{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px 28px;margin-bottom:22px}.skillgrp>p{color:var(--mute);margin:0}
+ul.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+ul.tags li{margin:0;padding:4px 14px;border:1px solid var(--line);background:var(--sf);border-radius:3px;font-size:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
+.shot{margin:0}.shot img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.shot figcaption{font-size:13.5px;color:var(--mute);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:64px 0 80px;text-align:center}
+footer h2{margin-bottom:14px}
+footer .links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 32px;color:var(--mute);font-size:14px}
+@container (max-width:800px){
+ .wrap{padding:0 22px}
+ .top .wrap{flex-wrap:wrap;gap:0;padding-top:12px}
+ nav{width:100%;gap:20px}nav a{padding:8px 0}
+ .hero{grid-template-columns:1fr;gap:40px;padding-top:44px;padding-bottom:64px}
+ .portrait{order:-1;width:min(240px,70%)}
+ section{padding:48px 0}
+ section .wrap,.item,.skillgrp{grid-template-columns:minmax(0,1fr)}
+ .feature{padding:22px}
+}
+/* ---------- editor ---------- */
+#ed{display:none;position:fixed;top:0;right:0;bottom:0;width:420px;z-index:20;background:var(--sf);border-left:1px solid var(--line);flex-direction:column;font-size:14px;line-height:1.5}
+body.editing #ed{display:flex}body.editing #doc{margin-right:420px}
+#edhead,#edfoot{padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#edhead{border-bottom:1px solid var(--line);justify-content:space-between}
+#edfoot{border-top:1px solid var(--line)}
+#edbody{flex:1;overflow:auto;padding:8px 18px 24px}
+#ed .btn{padding:7px 13px;font-size:13px;border-color:var(--line)}#ed .btn.fill{border-color:var(--ink)}
+#ed details{border-bottom:1px solid var(--line)}#ed summary{cursor:pointer;padding:12px 0;font-weight:600}
+#ed label{display:block;margin:0 0 12px;color:var(--mute);font-size:12.5px}
+#ed input:not([type=checkbox]):not([type=color]),#ed textarea,#ed select{display:block;width:100%;margin-top:4px;padding:8px 10px;font:400 14px/1.5 var(--bd);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:3px}
+#ed textarea{resize:vertical;min-height:76px}
+.card{border:1px solid var(--line);border-radius:4px;padding:12px;margin-bottom:12px}
+.row{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:8px}
+#status{width:100%;margin:0;color:var(--mute);font-size:12.5px}
+#peek{display:none}
+@media (max-width:900px){
+ #ed{width:100%;border:0}body.editing #doc{margin:0}
+ body.editing.peek #ed{top:auto;border-top:1px solid var(--line)}body.peek #edbody,body.peek #edfoot{display:none}
+ #peek{display:inline-block}
+}
+@media print{.top,#ed,.actions,.wave{display:none!important}body.editing #doc{margin:0}section{padding:24px 0;break-inside:auto}.hero{padding:0 0 24px}.item,.feature{break-inside:avoid}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<aside id="ed" aria-label="Editor portfolio">
+ <div id="edhead"><strong>Edit portfolio</strong><span><button class="btn" id="peek">Pratinjau</button> <button class="btn" id="close">Tutup</button></span></div>
+ <div id="edbody"></div>
+ <div id="edfoot">
+  <button class="btn fill" id="publish">Terbitkan ke GitHub</button>
+  <button class="btn" id="download">Unduh content.js</button>
+  <button class="btn" id="reset">Batalkan perubahan</button>
+  <p id="status" role="status"></p>
+ </div>
+</aside>
+<noscript><p style="padding:24px">Halaman ini membutuhkan JavaScript agar isinya tampil.</p></noscript>
+
+<script src="content.js"></script>
+<script>
+(function(){
+var DRAFT="portfolio-draft:"+location.pathname, GH="portfolio-gh:"+location.pathname;
+var original=JSON.stringify(window.CONTENT||{});
+var C=JSON.parse(original);
+var EDIT=/[?&]edit\b/.test(location.search)||location.hash==="#edit";
+var dirty=false, observer, timer;
+var TITLES={summary:"Summary",experience:"Experience",research:"Research and publication",education:"Education",skills:"Skills",gallery:"Gallery",contact:"Get in touch"};
+
+function $(i){return document.getElementById(i)}
+function e(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function has(a){return a&&a.length}
+function title(k){return (C.titles&&C.titles[k])||TITLES[k]}
+function safeUrl(u){u=(u||"").trim();if(!u)return"";if(/^https?:\/\//i.test(u))return u;return /^[a-z]+:/i.test(u)?"":"https://"+u}
+function store(s,k,v){try{if(v===undefined)return s().getItem(k);if(v===null)s().removeItem(k);else s().setItem(k,v);return true}catch(x){return null}}
+var LS=function(){return localStorage}, SS=function(){return sessionStorage};
+
+/* ---------- page ---------- */
+function applyTheme(){
+ var m=C.theme||"light", r=document.documentElement;
+ if(m==="auto")m=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+ r.setAttribute("data-theme",m);
+ var a=C.accent||"#8A6A35";
+ r.style.setProperty("--acc",m==="dark"?"color-mix(in srgb,"+a+" 55%,#fff)":a);
+}
+function render(){
+ applyTheme();
+ var doc=$("doc"), links=[];doc.textContent="";
+ document.title=(C.name?C.name+" | ":"")+"Portfolio";
+ var top=e("div","top"),tw=e("div","wrap"),brand=e("a","brand",C.name||"Portfolio"),nav=e("nav");
+ brand.href="#about";tw.append(brand,nav);top.appendChild(tw);doc.appendChild(top);
+ var main=e("main");doc.appendChild(main);
+
+ var hero=e("header","wrap hero");hero.id="about";var h=e("div");
+ if(C.role)h.appendChild(e("p","role",C.role));
+ h.appendChild(e("h1","",C.headline||C.name||"Nama Anda"));
+ if(C.intro)h.appendChild(e("p","lead",C.intro));
+ var act=e("div","actions");
+ if(C.email){var m=e("a","btn fill","Contact me");m.href="mailto:"+C.email;act.appendChild(m)}
+ if(safeUrl(C.linkedinUrl)){var l=e("a","btn","LinkedIn");l.href=safeUrl(C.linkedinUrl);l.target="_blank";l.rel="noopener";act.appendChild(l)}
+ h.appendChild(act);
+ h.insertAdjacentHTML("beforeend",'<svg class="wave" viewBox="0 0 520 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24 C20 24 25 6 45 6 S70 42 90 42 S115 24 135 24 L170 24 C185 24 190 10 205 10 S225 38 240 38 S258 24 270 24 L330 24 C340 24 343 16 352 16 S364 32 372 32 S382 24 390 24 L520 24"/></svg>');
+ hero.appendChild(h);
+ if(C.photo){var pw=e("div","portrait"),pi=e("img");pi.alt="Foto "+(C.name||"profil");pi.onerror=function(){pw.remove();hero.classList.add("nophoto")};pi.src=C.photo;pw.appendChild(pi);hero.appendChild(pw)}
+ else hero.classList.add("nophoto");
+ main.appendChild(hero);links.push(["about","About"]);
+
+ function sec(id){var s=e("section");s.id=id;var w=e("div","wrap"),b=e("div");w.append(e("h2","",title(id)),b);s.appendChild(w);main.appendChild(s);links.push([id,title(id)]);return b}
+ function items(b,list){list.forEach(function(it){
+  var a=e("article","item"),d=e("div");a.appendChild(e("div","when",it.when||""));
+  d.appendChild(e("h3","",it.title||""));if(it.org)d.appendChild(e("p","org",it.org));
+  if(has(it.points)){var u=e("ul");it.points.forEach(function(p){if(p.trim())u.appendChild(e("li","",p))});d.appendChild(u)}
+  a.appendChild(d);b.appendChild(a)})}
+
+ if(has(C.summary)){var s0=sec("summary");C.summary.forEach(function(t){s0.appendChild(e("p","",t))})}
+ if(has(C.experience))items(sec("experience"),C.experience);
+ if(has(C.research)){var sr=sec("research");C.research.forEach(function(r){
+  var f=e("div","feature");if(r.tag)f.appendChild(e("span","pill",r.tag));
+  f.appendChild(e("h3","",r.title||""));if(r.text)f.appendChild(e("p","",r.text));
+  if(safeUrl(r.url)){var a=e("a","","Read publication");a.href=safeUrl(r.url);a.target="_blank";a.rel="noopener";f.appendChild(a)}
+  sr.appendChild(f)})}
+ if(has(C.education))items(sec("education"),C.education);
+ if(has(C.skills)){var sk=sec("skills");C.skills.forEach(function(g){
+  var d=e("div","skillgrp"),u=e("ul","tags");d.appendChild(e("p","",g.group||""));
+  (g.items||[]).forEach(function(i){if(i.trim())u.appendChild(e("li","",i))});d.appendChild(u);sk.appendChild(d)})}
+ if(has(C.gallery)){var sg=sec("gallery"),gl=e("div","gal");sg.appendChild(gl);C.gallery.forEach(function(g){
+  if(!g.src)return;var f=e("figure","shot"),im=e("img");im.alt=g.caption||"";im.loading="lazy";
+  im.onerror=function(){f.remove()};im.src=g.src;f.appendChild(im);if(g.caption)f.appendChild(e("figcaption","",g.caption));gl.appendChild(f)})}
+
+ var ft=e("footer");ft.id="contact";var fw=e("div","wrap"),ln=e("div","links");fw.append(e("h2","",title("contact")),ln);
+ if(C.email){var em=e("a","",C.email);em.href="mailto:"+C.email;ln.appendChild(em)}
+ if(C.linkedin){var li=e(safeUrl(C.linkedinUrl)?"a":"span","","LinkedIn: "+C.linkedin);if(li.tagName==="A")li.href=safeUrl(C.linkedinUrl);ln.appendChild(li)}
+ if(C.location)ln.appendChild(e("span","",C.location));
+ ft.appendChild(fw);doc.appendChild(ft);links.push(["contact","Contact"]);
+
+ links.forEach(function(x){var a=e("a","",x[1]);a.href="#"+x[0];nav.appendChild(a)});
+ if(observer)observer.disconnect();
+ if("IntersectionObserver"in window){observer=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)nav.querySelectorAll("a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id)})})},{rootMargin:"-30% 0px -60% 0px"});
+  doc.querySelectorAll("#about,section,footer").forEach(function(t){observer.observe(t)})}
+}
+
+/* ---------- editor ---------- */
+function status(t){$("status").textContent=t}
+function changed(){
+ dirty=true;clearTimeout(timer);
+ timer=setTimeout(function(){render();
+  var ok=store(LS,DRAFT,JSON.stringify({base:original,data:C}));
+  status(ok?"Draf tersimpan di browser ini. Belum diterbitkan.":"Draf terlalu besar untuk disimpan di browser. Terbitkan atau unduh sebelum menutup halaman.")},250);
+}
+function field(parent,label,obj,key,type){
+ var l=e("label","",label),i=e(type==="area"||type==="lines"?"textarea":"input");
+ if(i.tagName==="INPUT")i.type=type||"text";
+ var v=obj[key];i.value=type==="lines"?(v||[]).join("\n"):(v||(type==="color"?"#8A6A35":""));
+ i.oninput=function(){obj[key]=type==="lines"?i.value.split("\n"):i.value;changed()};
+ l.appendChild(i);parent.appendChild(l);return i;
+}
+function btn(parent,text,fn){var b=e("button","btn",text);b.type="button";b.onclick=fn;parent.appendChild(b);return b}
+function shrink(file,done){
+ var img=new Image(),u=URL.createObjectURL(file);
+ img.onload=function(){var s=Math.min(1,1100/Math.max(img.width,img.height)),c=e("canvas");c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+  var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);done(c.toDataURL("image/jpeg",.82))};
+ img.onerror=function(){status("Gambar tidak bisa dibaca. Gunakan JPG atau PNG.")};img.src=u;
+}
+function imageField(parent,label,obj,key){
+ var data=(obj[key]||"").indexOf("data:")===0;
+ var t=e("label","",label+" (nama file atau URL)"),i=e("input");i.value=data?"":(obj[key]||"");i.placeholder=data?"Gambar diunggah dari perangkat":"foto.jpg";
+ i.oninput=function(){obj[key]=i.value;changed()};t.appendChild(i);parent.appendChild(t);
+ var u=e("label","","Atau unggah dari perangkat"),f=e("input");f.type="file";f.accept="image/*";
+ f.onchange=function(){if(f.files[0])shrink(f.files[0],function(d){obj[key]=d;i.value="";i.placeholder="Gambar diunggah dari perangkat";changed()})};
+ u.appendChild(f);parent.appendChild(u);
+}
+function group(name){
+ var d=e("details"),s=e("summary","",name);d.appendChild(s);$("edbody").appendChild(d);var b=e("div");d.appendChild(b);return b;
+}
+function list(key,name,blank,fields){
+ var box=group(name);
+ function draw(){
+  box.textContent="";
+  if(key!=="summary"){C.titles=C.titles||{};field(box,"Judul bagian",C.titles,key).placeholder=TITLES[key]}
+  var arr=C[key]=C[key]||[];
+  arr.forEach(function(it,n){
+   var card=e("div","card"),row=e("div","row");card.appendChild(row);
+   function move(to){arr.splice(to,0,arr.splice(n,1)[0]);changed();draw()}
+   if(n)btn(row,"Naik",function(){move(n-1)});
+   if(n<arr.length-1)btn(row,"Turun",function(){move(n+1)});
+   btn(row,"Hapus",function(){if(confirm("Hapus isian ini?")){arr.splice(n,1);changed();draw()}});
+   fields(card,it,arr,n);box.appendChild(card)});
+  btn(box,"+ Tambah",function(){arr.push(blank());changed();draw()});
+ }
+ draw();
+}
+function job(c,it){field(c,"Periode",it,"when");field(c,"Posisi / gelar",it,"title");field(c,"Institusi",it,"org");field(c,"Poin (satu per baris)",it,"points","lines")}
+function buildEditor(){
+ $("edbody").textContent="";
+ var p=group("Profil");p.parentNode.open=true;
+ field(p,"Nama",C,"name");field(p,"Profesi",C,"role");field(p,"Judul utama",C,"headline");field(p,"Pengantar",C,"intro","area");imageField(p,"Foto profil",C,"photo");
+ var k=group("Kontak");
+ field(k,"Email",C,"email","email");field(k,"Nama LinkedIn",C,"linkedin");field(k,"URL LinkedIn",C,"linkedinUrl","url");field(k,"Lokasi",C,"location");
+ C.titles=C.titles||{};field(k,"Judul bagian kontak",C.titles,"contact").placeholder=TITLES.contact;
+ list("summary","Summary",function(){return""},function(c,it,arr,n){var o={t:it},i=field(c,"Paragraf",o,"t","area");i.addEventListener("input",function(){arr[n]=i.value})});
+ list("experience","Pengalaman",function(){return{when:"",title:"",org:"",points:[]}},job);
+ list("research","Riset dan publikasi",function(){return{tag:"",title:"",text:""}},function(c,it){field(c,"Label",it,"tag");field(c,"Judul",it,"title");field(c,"Deskripsi",it,"text","area");field(c,"URL publikasi",it,"url","url")});
+ list("education","Pendidikan",function(){return{when:"",title:"",org:"",points:[]}},job);
+ list("skills","Keahlian",function(){return{group:"",items:[]}},function(c,it){field(c,"Kelompok",it,"group");field(c,"Keahlian (satu per baris)",it,"items","lines")});
+ list("gallery","Galeri",function(){return{src:"",caption:""}},function(c,it){imageField(c,"Foto",it,"src");field(c,"Keterangan",it,"caption")});
+ var t=group("Tampilan");
+ var l=e("label","","Mode warna"),s=e("select");[["light","Terang"],["dark","Gelap"],["auto","Ikuti perangkat"]].forEach(function(o){var x=e("option","",o[1]);x.value=o[0];s.appendChild(x)});
+ s.value=C.theme||"light";s.onchange=function(){C.theme=s.value;changed()};l.appendChild(s);t.appendChild(l);
+ field(t,"Warna aksen",C,"accent","color");
+
+ var g=group("Pengaturan GitHub"),cfg={};
+ try{cfg=JSON.parse(store(LS,GH)||"{}")}catch(x){}
+ var host=location.hostname.match(/^(.+)\.github\.io$/), seg=location.pathname.split("/").filter(Boolean)[0];
+ if(host){cfg.owner=cfg.owner||host[1];cfg.repo=cfg.repo||(seg&&!/\.html$/.test(seg)?seg:location.hostname)}
+ cfg.branch=cfg.branch||"main";cfg.path=cfg.path||"content.js";
+ function gf(label,key,type){var i=field(g,label,cfg,key,type);i.oninput=function(){cfg[key]=i.value.trim();var c=Object.assign({},cfg);delete c.token;store(LS,GH,JSON.stringify(c))};return i}
+ gf("Username GitHub","owner");gf("Nama repository","repo");gf("Branch","branch");gf("Lokasi file","path");
+ cfg.token=store(SS,GH)||store(LS,GH+":token")||"";
+ var tk=gf("Token (fine-grained, izin Contents: Read and write, hanya repository ini)","token","password");
+ var rl=e("label"),cb=e("input");cb.type="checkbox";cb.checked=!!store(LS,GH+":token");rl.append(cb," Ingat token di perangkat ini (hanya untuk perangkat pribadi)");g.appendChild(rl);
+ function keep(){store(SS,GH,cfg.token||null);store(LS,GH+":token",cb.checked&&cfg.token?cfg.token:null)}
+ cb.onchange=keep;tk.addEventListener("input",keep);
+ publish.cfg=cfg;publish.box=g.parentNode;
+}
+function output(){
+ var D=JSON.parse(JSON.stringify(C));
+ function clean(a){return (a||[]).map(function(s){return s.trim()}).filter(Boolean)}
+ if(D.summary)D.summary=clean(D.summary);
+ ["experience","education"].forEach(function(k){(D[k]||[]).forEach(function(i){if(i.points)i.points=clean(i.points)})});
+ (D.skills||[]).forEach(function(i){i.items=clean(i.items)});
+ return "window.CONTENT = "+JSON.stringify(D,null,2)+";\n";
+}
+function saved(msg){original=JSON.stringify(C);dirty=false;store(LS,DRAFT,null);status(msg)}
+function b64(s){var b=new TextEncoder().encode(s),o="";for(var i=0;i<b.length;i+=32768)o+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(o)}
+function publish(){
+ var c=publish.cfg;
+ if(!c.owner||!c.repo||!c.token){publish.box.open=true;publish.box.scrollIntoView();status("Isi username, repository, dan token di Pengaturan GitHub.");return}
+ var url="https://api.github.com/repos/"+encodeURIComponent(c.owner)+"/"+encodeURIComponent(c.repo)+"/contents/"+c.path.split("/").map(encodeURIComponent).join("/");
+ var head={Authorization:"Bearer "+c.token,Accept:"application/vnd.github.object+json"};
+ var snapshot=JSON.stringify(C);
+ $("publish").disabled=true;status("Menerbitkan...");
+ fetch(url+"?ref="+encodeURIComponent(c.branch),{headers:head,cache:"no-store"}).then(function(r){
+  if(r.status===404)return{};if(!r.ok)throw r.status;return r.json()
+ }).then(function(f){
+  return fetch(url,{method:"PUT",headers:head,body:JSON.stringify({message:"Update portfolio content",content:b64(output()),branch:c.branch,sha:f.sha})})
+ }).then(function(r){
+  if(!r.ok)throw r.status;
+  if(JSON.stringify(C)===snapshot)saved("Berhasil diterbitkan. Website diperbarui dalam 1-2 menit.");
+  else status("Terbit, tetapi ada perubahan baru. Terbitkan sekali lagi.");
+ }).catch(function(x){
+  status(x===401?"Token salah atau kedaluwarsa.":x===403?"Token tidak punya izin Contents: Read and write.":x===404?"Repository atau branch tidak ditemukan.":"Gagal menerbitkan ("+(x.message||x)+"). Coba lagi.");
+ }).finally(function(){$("publish").disabled=false});
+}
+function startEditor(){
+ document.body.classList.add("editing");
+ var d=null;try{d=JSON.parse(store(LS,DRAFT))}catch(x){}
+ if(d&&d.data&&confirm(d.base===original?"Ada draf yang belum diterbitkan. Lanjutkan draf tersebut?":"Ada draf lama, tetapi content.js sudah berubah sejak draf dibuat. Tetap pakai draf lama?")){C=d.data;dirty=true}
+ buildEditor();render();
+ status(window.CONTENT?"Perubahan langsung terlihat di halaman.":"content.js tidak terbaca. Periksa file itu sebelum menerbitkan, agar isinya tidak tertimpa.");
+ $("publish").onclick=function(){if(window.CONTENT||confirm("content.js tidak terbaca. Menerbitkan akan menimpa file lama. Lanjutkan?"))publish()};
+ $("download").onclick=function(){var a=e("a");a.href=URL.createObjectURL(new Blob([output()],{type:"text/javascript"}));a.download="content.js";a.click();status("content.js diunduh. Unggah ke repository untuk menggantikan file lama.")};
+ $("reset").onclick=function(){if(confirm("Buang semua perubahan yang belum diterbitkan?")){C=JSON.parse(original);dirty=false;store(LS,DRAFT,null);buildEditor();render();status("Perubahan dibatalkan.")}};
+ $("peek").onclick=function(){var p=document.body.classList.toggle("peek");$("peek").textContent=p?"Kembali edit":"Pratinjau"};
+ $("close").onclick=function(){location.href=location.pathname};
+ addEventListener("beforeunload",function(x){if(dirty){x.preventDefault();x.returnValue=""}});
+}
+addEventListener("hashchange",function(){if(location.hash==="#edit"&&!EDIT)location.reload()});
+
+if(EDIT)startEditor();
+else if(window.CONTENT)render();
+else $("doc").innerHTML='<p style="max-width:34em;margin:20vh auto;padding:0 24px">File content.js tidak terbaca. Pastikan content.js ada di folder yang sama dengan index.html, atau buka <a href="?edit">mode edit</a>.</p>';
+})();
+</script>
+</body>
+</html>
